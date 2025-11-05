@@ -1,0 +1,47 @@
+entity: Listing
+items:
+  listing_alpha_1:
+    id: 1
+    landlordId: 1  # References landlord_alpha
+    address: '123 Main St'
+    city: 'Boston'
+    state: 'MA'
+    created_at: '2024-01-15T00:00:00.000Z'
+
+  listing_beta_1:
+    id: 2
+    landlordId: 2  # References landlord_beta
+    address: '456 Oak Ave'
+    city: 'Boston'
+    state: 'MA'
+    created_at: '2024-01-15T00:00:00.000Z'
+
+---
+entity: Tenancy
+items:
+  tenancy_john_alpha:
+    id: 1
+    listingId: 1  # References listing_alpha_1
+    tenantId: 1   # References tenant_john
+    start_date: '2024-02-01'
+    end_date: null  # Active tenancy
+    rent_amount: 2000.00
+    created_at: '2024-02-01T00:00:00.000Z'
+
+  tenancy_jane_beta:
+    id: 2
+    listingId: 2  # References listing_beta_1
+    tenantId: 2   # References tenant_jane
+    start_date: '2024-03-01'
+    end_date: null  # Active tenancy
+    rent_amount: 1800.00
+    created_at: '2024-03-01T00:00:00.000Z'
+
+  tenancy_bob_alpha:
+    id: 3
+    listingId: 1  # References listing_alpha_1
+    tenantId: 3   # References tenant_bob
+    start_date: '2024-04-01'
+    end_date: null  # Active tenancy
+    rent_amount: 2000.00
+    created_at: '2024-04-01T00:00:00.000Z'

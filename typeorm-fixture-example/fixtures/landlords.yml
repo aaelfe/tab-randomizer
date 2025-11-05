@@ -1,0 +1,30 @@
+entity: Landlord
+items:
+  landlord_alpha:
+    id: 1
+    company_name: Alpha Rentals
+    email: alpha@example.com
+    created_at: '2024-01-01T00:00:00.000Z'
+    updated_at: '2024-01-01T00:00:00.000Z'
+
+  landlord_beta:
+    id: 2
+    company_name: Beta Housing
+    email: beta@example.com
+    created_at: '2024-01-01T00:00:00.000Z'
+    updated_at: '2024-01-01T00:00:00.000Z'
+
+  landlord_zebra:
+    id: 3
+    company_name: Zebra Properties
+    email: zebra@example.com
+    created_at: '2024-01-01T00:00:00.000Z'
+    updated_at: '2024-01-01T00:00:00.000Z'
+
+  # Excluded landlord for testing exclusion logic
+  landlord_excluded:
+    id: 9
+    company_name: Excluded Corp
+    email: excluded@example.com
+    created_at: '2024-01-01T00:00:00.000Z'
+    updated_at: '2024-01-01T00:00:00.000Z'

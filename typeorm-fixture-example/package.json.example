@@ -1,0 +1,56 @@
+{
+  "name": "your-app",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0",
+
+    // TypeORM dependencies
+    "typeorm": "^0.3.20",
+
+    // Database drivers (choose one based on your test database)
+    "sqlite3": "^5.1.7",        // For SQLite (recommended for tests)
+    "better-sqlite3": "^9.0.0", // Alternative SQLite driver (faster)
+    // "pg": "^8.11.0",         // For PostgreSQL
+
+    // Fixture loading
+    "typeorm-fixtures-cli": "^3.0.0",
+
+    // Alternative: typeorm-extension (more actively maintained)
+    // "typeorm-extension": "^3.0.0"
+  },
+  "dependencies": {
+    "typeorm": "^0.3.20",
+    "reflect-metadata": "^0.1.13"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/tests"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.ts",
+      "**/?(*.)+(spec|test).ts"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.ts",
+      "!src/**/*.d.ts"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.ts"
+    ],
+    "testTimeout": 30000,
+    "maxWorkers": 1  // Important: SQLite in-memory needs sequential tests
+  }
+}

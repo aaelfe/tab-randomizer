@@ -1,0 +1,83 @@
+entity: Payment
+items:
+  payment_succeeded_1:
+    id: 1
+    status: 'succeeded'
+    created_at: '2024-02-05T00:00:00.000Z'
+
+  payment_succeeded_2:
+    id: 2
+    status: 'succeeded'
+    created_at: '2024-03-05T00:00:00.000Z'
+
+  payment_pending_1:
+    id: 3
+    status: 'pending'
+    created_at: '2024-04-05T00:00:00.000Z'
+
+---
+entity: Charge
+items:
+  # Rent charges
+  charge_rent_john_feb:
+    id: 1
+    tenancyId: 1
+    paymentId: 1
+    type: 'rent'
+    amount: 2000.00
+    created_at: '2024-02-05T00:00:00.000Z'
+    paid_at: '2025-02-05T00:00:00.000Z'
+    deleted_at: null
+
+  charge_rent_jane_mar:
+    id: 2
+    tenancyId: 2
+    paymentId: 2
+    type: 'rent'
+    amount: 1800.00
+    created_at: '2024-03-05T00:00:00.000Z'
+    paid_at: '2025-03-05T00:00:00.000Z'
+    deleted_at: null
+
+  # Deposit charge (over $100)
+  charge_deposit_john:
+    id: 3
+    tenancyId: 1
+    paymentId: 1
+    type: 'deposit'
+    amount: 500.00
+    created_at: '2024-02-01T00:00:00.000Z'
+    paid_at: '2025-02-01T00:00:00.000Z'
+    deleted_at: null
+
+  # Platform fee
+  charge_fee_alpha:
+    id: 4
+    tenancyId: 1
+    paymentId: 1
+    type: 'platform_fee'
+    amount: 50.00
+    created_at: '2024-02-05T00:00:00.000Z'
+    paid_at: '2025-02-05T00:00:00.000Z'
+    deleted_at: null
+
+  charge_fee_beta:
+    id: 5
+    tenancyId: 2
+    paymentId: 2
+    type: 'platform_fee'
+    amount: 45.00
+    created_at: '2024-03-05T00:00:00.000Z'
+    paid_at: '2025-03-05T00:00:00.000Z'
+    deleted_at: null
+
+  # Pending charge
+  charge_rent_bob_apr:
+    id: 6
+    tenancyId: 3
+    paymentId: 3
+    type: 'rent'
+    amount: 2000.00
+    created_at: '2024-04-05T00:00:00.000Z'
+    paid_at: null
+    deleted_at: null
